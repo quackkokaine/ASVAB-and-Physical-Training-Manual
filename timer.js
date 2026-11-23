@@ -1,3 +1,4 @@
+(function(){function ext(){var l=document.querySelectorAll('a[href^="http"]');for(var i=0;i<l.length;i++){try{if(new URL(l[i].href).host!==location.host){l[i].target='_blank';l[i].rel='noopener noreferrer'}}catch(e){}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ext);else ext()})();
 (function(){
 if(window.__studyTimer)return;window.__studyTimer=1;
 var KEY='study-timer-v1',INTERVAL=30*60*1000,STALE=2*60*1000;

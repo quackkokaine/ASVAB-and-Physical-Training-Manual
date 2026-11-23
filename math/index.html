@@ -1378,6 +1378,7 @@ G.coord=function(){
 var order=['mm1','mm2','fractions','percent','ratios','rates','interest','averages','prob','units','pemdas','numprop','equations','exponents','radicals','factoring','quad','area','angles','right','tri','coord'];
 function gen(id){for(var i=0;i<40;i++){var r;try{r=G[id]()}catch(err){r=null}if(r&&r.choices&&r.choices.length===4&&r.answer>=0)return r}return null}
 if(typeof document==='undefined'){globalThis.__PQ={G:G,gen:gen,order:order};return}
+window.QUIZ_SRC={ids:order,gen:function(id){return gen(id)}};
 
 /* ---------- UI ---------- */
 var sectionIds=order;
@@ -1430,6 +1431,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <script src="../timer.js" defer></script>
+<script src="../quiz.js" data-key="math" data-label="ASVAB Math" data-pace="70" defer></script>
 <script src="ideas.js" defer></script>
 </body>
 </html>
