@@ -42,12 +42,12 @@ function init(){
   /* ---------- styles ---------- */
   var st=document.createElement('style');
   st.textContent=
-'.ckl{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:64;display:flex;flex-direction:column;align-items:flex-end;gap:6px;transition:opacity .3s}\n'
+'.ckl{position:fixed;top:calc(21px + env(safe-area-inset-top,0px));right:112px;z-index:66;transition:opacity .3s}\n'
 +'html.scrolled .ckl:not(.open){opacity:.6}\n'
-+'.ckl-b{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:rgba(120,120,125,.18);color:var(--ink);font:600 12.5px system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}\n'
-+'.ckl-b:hover{border-color:var(--accent)}\n'
++'.ckl-b{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:rgba(120,120,125,.18);color:var(--ink);font:600 12.5px system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}\n'
++'.ckl-b{color:var(--band-ink,#fff);border-color:rgba(255,255,255,.35)}html.scrolled .ckl-b{color:var(--ink);border-color:var(--line)}\n.ckl-b:hover{border-color:var(--accent)}\n'
 +'.ckl-b svg{width:14px;height:14px}\n'
-+'.ckl-p{width:min(310px,calc(100vw - 24px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.28);color:var(--ink)}\n'
++'.ckl-p{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:min(310px,calc(100vw - 24px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.28);color:var(--ink)}\n'
 +'.ckl-p[hidden]{display:none}\n'
 +'.ckl-h{margin:0 0 2px;font-size:14px;font-weight:700}\n'
 +'.ckl-s{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.4}\n'
@@ -117,7 +117,7 @@ function init(){
 
   function refresh(){
     var c=count();
-    lt.textContent='Checklist '+c+'/'+subjects.length;
+    lt.textContent=(innerWidth<480?'':'Checklist ')+c+'/'+subjects.length;
     list.querySelectorAll('input').forEach(function(i){i.checked=ck(i.getAttribute('data-id'))});
     go.disabled=tsgo.disabled=!c;
     tsn.textContent=c?(c+' subject'+(c>1?'s':'')+' checked. Your test will have '+qcount(c)+' questions.'):'Check at least one subject in the checklist first.';
@@ -132,6 +132,8 @@ function init(){
   window.addEventListener('storage',function(){checked=load();refresh()});
   go.addEventListener('click',function(){setOpen(false);start()});
   tsgo.addEventListener('click',start);
+  function place(){if(innerWidth<560){box.style.top='calc(62px + env(safe-area-inset-top,0px))';box.style.right='max(12px,env(safe-area-inset-right,0px))';return}box.style.top='';var t=document.querySelector('.stimer');if(t){var r=t.getBoundingClientRect();if(r.width)box.style.right=Math.round(innerWidth-r.left+8)+'px'}}
+  place();addEventListener('resize',place);setTimeout(place,300);setTimeout(place,1200);
   refresh();
 
   /* ---------- quiz ---------- */
